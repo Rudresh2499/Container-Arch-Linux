@@ -1,6 +1,6 @@
 # escape=`
 
-ARG BASE_IMAGE=archlinux:base-20260705.0.552542
+ARG BASE_IMAGE=archlinux/archlinux:base-20260627.0.549405
 FROM ${BASE_IMAGE}
 
 RUN pacman -Sy --noconfirm cmake `
