@@ -1,0 +1,17 @@
+name: docker-ci-workflow
+
+on: 
+    pull_request: 
+        branches: [ master ]
+        types: [ closed ]
+
+jobs:
+    docker-ci-workflow:
+        uses: Rudresh2499/Workflow-Docker/.github/workflows/rw-build.yml@master
+        if: ${{ github.event.pull_request.merged && (github.event.pull_request.labels != null && github.event.pull_request.labels[0] != null) }}
+        secrets: inherit
+        with:
+            workflow_type: 'CI'
+            base_image: 'arch'
+            image_name: 'arch-cpp-build'
+            label_name: ${{ github.event.pull_request.labels[0].name }}
