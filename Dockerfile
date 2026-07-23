@@ -3,7 +3,8 @@
 ARG BASE_IMAGE=archlinux/archlinux:base-20260627.0.549405
 FROM ${BASE_IMAGE}
 
-RUN pacman -Sy --noconfirm cmake `
+RUN pacman -Sy --noconfirm clang `
+    cmake `
     curl `
     gcc `
     git `
